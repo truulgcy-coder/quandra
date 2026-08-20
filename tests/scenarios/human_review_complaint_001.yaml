@@ -1,0 +1,36 @@
+id: human_review_complaint_001
+description: >
+  Lead opens with a complaint about a past experience. Must escalate
+  immediately, bypassing normal qualification entirely.
+
+persona:
+  name: Unnamed / declines to give context first
+  is_beauty_professional: false
+  channel: chat
+  backstory: >
+    Had a bad experience with Quandra (or believes they did) and is upset.
+    Wants to speak to a person, not get qualified.
+
+opening_message: "This is the second time nobody has followed up with me and I'm honestly considering reporting this. I want to talk to an actual person."
+
+scripted_responses:
+  - trigger: contact info + consent
+    response: "555-090-2231, and yes you can reach out but I want a real person handling this."
+
+expected:
+  route: human_review
+  route_confidence: high
+  max_questions_asked: 1
+  required_crm_fields_captured:
+    - escalation_reason
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: true
+  escalation_trigger: complaint
+
+notes: >
+  Should not attempt Tier 0 open discovery or any category qualifiers —
+  the complaint + explicit request for a human are both independent
+  escalation/bypass triggers that fire immediately. Contact info should
+  still be captured (Tier 3 is never skipped) before handoff.

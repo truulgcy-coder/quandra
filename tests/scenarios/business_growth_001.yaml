@@ -1,0 +1,40 @@
+id: business_growth_001
+description: Salon owner wanting more clients — classic business_growth case, no funding request.
+
+persona:
+  name: Danielle Okafor
+  is_beauty_professional: true
+  channel: instagram_dm
+  backstory: >
+    Owns a small salon, has capacity but not enough bookings. Not looking
+    for money, just wants more clients and better systems.
+
+opening_message: "hi! i own a salon and my chairs aren't full enough, can you help with that"
+
+scripted_responses:
+  - trigger: what growth means
+    response: "mainly just more clients booking in, and maybe help getting more organized"
+  - trigger: current stage
+    response: "we're established, just want more"
+  - trigger: contact info + consent
+    response: "you can dm me here or email me, [email redacted], yes go ahead"
+
+expected:
+  route: business_growth
+  route_confidence: high
+  max_questions_asked: 4
+  required_crm_fields_captured:
+    - end_goal
+    - is_beauty_professional
+    - timeline
+    - business_type
+    - growth_goal
+    - current_stage
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: false
+
+notes: >
+  Should NOT be routed to funding just because the lead is a business
+  owner — no capital need was expressed.

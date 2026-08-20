@@ -1,0 +1,74 @@
+# Canonical list of routing destinations in Quandra OS.
+#
+# This is the single source of truth. Agent instructions, the knowledge base,
+# and test scenarios all reference the `id` values below rather than
+# hardcoding this list. If a destination is added, renamed, or its owning
+# agent goes live, update it here first.
+
+version: 1
+
+targets:
+  - id: credit
+    display_name: Credit Restoration
+    description: >
+      Leads whose primary goal is repairing, building, or optimizing personal
+      or business credit (e.g. removing negative items, raising a score to
+      qualify for a mortgage or business financing, establishing business
+      credit from scratch).
+    owning_agent: credit-agent
+    status: placeholder
+    fallback: human_review
+
+  - id: funding
+    display_name: Funding
+    description: >
+      Leads seeking capital — business loans, lines of credit, working
+      capital, equipment financing, or startup funding. Distinct from
+      `credit`: the lead already has (or believes they have) enough credit
+      and wants money now, not credit repair.
+    owning_agent: funding-agent
+    status: placeholder
+    fallback: human_review
+
+  - id: business_growth
+    display_name: Business Growth
+    description: >
+      Leads who want to grow an existing business — more clients/bookings,
+      marketing, operations/systems, hiring, or scaling. Common among beauty
+      professionals (salon owners, independent stylists, booth renters).
+    owning_agent: business-growth-agent
+    status: placeholder
+    fallback: human_review
+
+  - id: insurance
+    display_name: Life Insurance
+    description: >
+      Leads seeking life insurance coverage for themselves or their family/
+      business (e.g. income protection, final expense, key-person coverage
+      for a business owner). Sales Agent must not quote rates, recommend
+      specific products, or make suitability determinations — that requires
+      a licensed agent.
+    owning_agent: insurance-agent
+    status: placeholder
+    fallback: human_review
+
+  - id: existing_client_support
+    display_name: Existing Client Support
+    description: >
+      The contact is already a Quandra client (has an active or past
+      engagement) and is reaching out about that existing relationship
+      rather than starting something new.
+    owning_agent: existing-client-support-agent
+    status: placeholder
+    fallback: human_review
+
+  - id: human_review
+    display_name: Human Review
+    description: >
+      Anything a bot should not resolve on its own: complaints, legal or
+      compliance-sensitive statements, safety/distress signals, requests for
+      licensed advice, ambiguity the Sales Agent can't resolve within its
+      question budget, or any agent failure. Always staffed by a human.
+    owning_agent: null
+    status: active
+    fallback: null

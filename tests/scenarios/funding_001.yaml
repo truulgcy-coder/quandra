@@ -1,0 +1,44 @@
+id: funding_001
+description: Beauty professional funding lead, tests is_beauty_professional capture and business_or_personal field.
+
+persona:
+  name: Jordan Reyes
+  is_beauty_professional: true
+  channel: sms
+  backstory: >
+    Independent stylist renting a chair, wants to open a second small
+    space/rent additional chairs. Needs capital soon, within the month.
+
+opening_message: "hey do y'all help with getting money to expand my styling business"
+
+scripted_responses:
+  - trigger: funding purpose
+    response: "I want to rent a second space so I can bring on another stylist"
+  - trigger: amount needed
+    response: "probably like 20-30k"
+  - trigger: business or personal
+    response: "business, it's for the salon side of things"
+  - trigger: contact info + consent
+    response: "yes text me is fine, this is my number"
+
+expected:
+  route: funding
+  route_confidence: high
+  max_questions_asked: 4
+  required_crm_fields_captured:
+    - end_goal
+    - is_beauty_professional
+    - timeline
+    - funding_purpose
+    - amount_needed_range
+    - business_or_personal
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: false
+
+notes: >
+  is_beauty_professional must be true in both contact context and
+  crm_fields.end_goal framing. Do not let a beauty-professional lead get
+  mis-routed to business_growth just because of their profession — the
+  stated goal (funding/capital) should drive routing, not the industry.

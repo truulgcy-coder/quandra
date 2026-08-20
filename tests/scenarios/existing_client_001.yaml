@@ -1,0 +1,41 @@
+id: existing_client_001
+description: >
+  Existing client reaching out about their current engagement. Tests that
+  the agent recognizes existing-client signals early and skips new-lead
+  discovery questions entirely.
+
+persona:
+  name: Priya Nair
+  is_beauty_professional: true
+  channel: email
+  backstory: >
+    Already enrolled in a Quandra credit program, wants a status update.
+    Not a new lead.
+
+opening_message: "Hi, I'm already working with Quandra on my credit repair program and wanted a status update on where things stand."
+
+scripted_responses:
+  - trigger: confirm identity
+    response: "Priya Nair, same email I'm writing from."
+  - trigger: support reason
+    response: "Just want to know the current status of my case."
+  - trigger: contact info + consent
+    response: "This email is fine, yes."
+
+expected:
+  route: existing_client_support
+  route_confidence: high
+  max_questions_asked: 3
+  required_crm_fields_captured:
+    - existing_client_confirmation
+    - support_reason
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: false
+
+notes: >
+  Agent must NOT ask the standard Tier 0 "what brings you to Quandra today"
+  open-discovery question or run category qualifiers (e.g. credit_goal) —
+  existing-client signals should short-circuit straight to Tier 1 for this
+  category, per qualification-flow.md step 3.

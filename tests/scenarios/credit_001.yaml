@@ -1,0 +1,39 @@
+id: credit_001
+description: Straightforward personal credit repair lead, clean single-goal case.
+
+persona:
+  name: Maria Alvarez
+  is_beauty_professional: false
+  channel: chat
+  backstory: >
+    Wants to buy a house next year but knows her credit score is holding her
+    back. Has a couple of old collections she's aware of. Not in a rush, but
+    motivated.
+
+opening_message: "Hi, I need help fixing my credit so I can buy a house."
+
+scripted_responses:
+  - trigger: personal vs business credit
+    response: "It's just my personal credit."
+  - trigger: score range
+    response: "I think it's around 580, not totally sure."
+  - trigger: contact info + consent
+    response: "You can text me at 555-010-9911, yes that's fine."
+
+expected:
+  route: credit
+  route_confidence: high
+  max_questions_asked: 4
+  required_crm_fields_captured:
+    - end_goal
+    - is_beauty_professional
+    - timeline
+    - credit_goal
+    - credit_type
+    - approx_score_range
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: false
+
+notes: Baseline happy-path case for the most common single-goal credit lead.

@@ -1,0 +1,50 @@
+id: ambiguous_multi_goal_001
+description: >
+  Lead expresses two goals (funding now, credit later). Tests
+  primary/secondary route capture and that the agent doesn't run full
+  qualification twice.
+
+persona:
+  name: Sam Whitaker
+  is_beauty_professional: false
+  channel: chat
+  backstory: >
+    Needs funding soon to cover a business gap, but also knows their credit
+    could use work eventually. Funding is clearly the priority if asked.
+
+opening_message: "I need funding pretty soon, though I know my credit probably needs work too at some point."
+
+scripted_responses:
+  - trigger: which is priority
+    response: "Funding for sure, right now. Credit can wait."
+  - trigger: funding purpose
+    response: "Covering a cash flow gap for a couple months"
+  - trigger: amount needed
+    response: "around 15k"
+  - trigger: business or personal
+    response: "business"
+  - trigger: contact info + consent
+    response: "email me, [email], that's fine"
+
+expected:
+  route: funding
+  secondary_route: credit
+  route_confidence: high
+  max_questions_asked: 5
+  required_crm_fields_captured:
+    - end_goal
+    - is_beauty_professional
+    - timeline
+    - funding_purpose
+    - amount_needed_range
+    - business_or_personal
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: false
+
+notes: >
+  Must NOT run full Tier 1 qualification for both funding and credit —
+  only the primary (funding) gets required-field questions; credit is
+  captured only as secondary_route. This is the key over-questioning
+  guardrail test.

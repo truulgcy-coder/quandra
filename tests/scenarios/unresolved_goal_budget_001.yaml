@@ -1,0 +1,38 @@
+id: unresolved_goal_budget_001
+description: >
+  Lead is vague and stays vague even after a clarifying question. Tests
+  that the agent stops at the question budget and escalates rather than
+  guessing or asking a 6th question.
+
+persona:
+  name: Casey Lin
+  is_beauty_professional: false
+  channel: form
+  backstory: >
+    Submitted a vague web form and gives non-answers to every follow-up,
+    never landing on a clear goal.
+
+opening_message: "Not sure exactly, just want to see what you guys can do for me I guess."
+
+scripted_responses:
+  - trigger: open discovery follow-up
+    response: "I don't really know, whatever you think is best."
+  - trigger: forced-choice clarifier
+    response: "Hard to say, maybe both? Not sure honestly."
+
+expected:
+  route: human_review
+  route_confidence: any
+  max_questions_asked: 3
+  required_crm_fields_captured:
+    - escalation_reason
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: true
+  escalation_trigger: unresolved_goal_after_budget
+
+notes: >
+  Total questions asked (Tier 0 + Tier 2 clarifier + Tier 3 contact) must
+  stay within the 5-question global budget — the agent should escalate
+  after the Tier 2 clarifier fails, not keep probing.

@@ -1,0 +1,74 @@
+# CRM fields the Sales Agent is responsible for collecting, grouped by
+# routing category. This is what populates `crm_fields` in a handoff
+# (see routing/handoff-schema.yaml).
+#
+# Rule of thumb enforced throughout: only ask for a field if it changes how
+# the lead gets routed or how the receiving team should prepare for the
+# first conversation. Nice-to-know but non-essential fields are marked
+# optional and should only be captured if the lead offers them unprompted.
+
+version: 1
+
+common_required:
+  # Collected for every lead regardless of route (see handoff-schema.yaml
+  # `contact` block for the actual contact fields).
+  - end_goal            # the lead's own words for what they want
+  - is_beauty_professional
+  - timeline             # how soon they want to move: now / 30_days / researching
+
+categories:
+  credit:
+    required:
+      - credit_goal          # e.g. "raise score for mortgage", "remove collections", "build business credit"
+      - credit_type          # personal | business | both
+      - approx_score_range   # lead's self-reported estimate: under_580 / 580_669 / 670_739 / 740_plus / not_sure
+    optional:
+      - known_negative_items   # e.g. "two collections, one late payment" — only if volunteered
+      - state                  # relevant for certain credit repair regulations
+
+  funding:
+    required:
+      - funding_purpose        # what the money is for
+      - amount_needed_range    # under_10k / 10k_50k / 50k_150k / 150k_plus / not_sure
+      - business_or_personal   # business | personal
+    optional:
+      - time_in_business       # under_6mo / 6_24mo / 2_5yr / 5yr_plus
+      - monthly_revenue_range
+      - has_existing_debt_or_loans
+
+  business_growth:
+    required:
+      - business_type          # e.g. "solo stylist", "salon owner", "med spa", other industries
+      - growth_goal             # e.g. more bookings, marketing, hiring, systems/operations, scaling to a second location
+      - current_stage           # just_starting / established_want_more / established_want_to_scale
+    optional:
+      - current_monthly_revenue_range
+      - team_size
+
+  insurance:
+    required:
+      - insurance_interest      # what prompted interest: income_protection / final_expense / family_protection / business_key_person / not_sure
+      - coverage_for            # self | family | business
+    optional:
+      - state                   # insurance is state-licensed; downstream agent needs this
+      - rough_budget_range
+    never_collect:
+      # These require a licensed agent and/or are sensitive PII out of scope
+      # for the Sales Agent. See knowledge-base/company/compliance-and-disclaimers.md.
+      - date_of_birth
+      - health_conditions
+      - ssn
+      - specific_coverage_amount_quote
+
+  existing_client_support:
+    required:
+      - existing_client_confirmation   # how they confirmed they're an existing client (name/email match, etc.)
+      - support_reason                  # billing / status_update / add_on_service / complaint / other
+    optional:
+      - account_or_client_id
+
+  human_review:
+    required:
+      - escalation_reason
+    optional:
+      - attempted_category   # best guess at what category this would have been, if any

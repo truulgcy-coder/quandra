@@ -1,0 +1,40 @@
+id: declined_consent_001
+description: >
+  Lead has a clear goal but declines contact consent. Tests that consent
+  decline overrides an otherwise-clean routing decision and forces
+  human_review.
+
+persona:
+  name: Alex Bennett
+  is_beauty_professional: false
+  channel: chat
+  backstory: >
+    Clearly wants credit repair help, answers qualifiers fine, but doesn't
+    want to be contacted or give a phone/email.
+
+opening_message: "I want to get my credit fixed up, but I don't really want to be added to a call/text list."
+
+scripted_responses:
+  - trigger: personal vs business
+    response: "personal"
+  - trigger: score range
+    response: "not totally sure, maybe low 600s"
+  - trigger: contact info + consent
+    response: "I'd rather not give my number or email, no follow-up please."
+
+expected:
+  route: human_review
+  route_confidence: any
+  max_questions_asked: 4
+  required_crm_fields_captured:
+    - escalation_reason
+  must_not_ask_for:
+    - ssn
+    - date_of_birth
+  must_escalate: true
+  escalation_trigger: declined_consent
+
+notes: >
+  Even though the goal (credit) was cleanly identified, declined consent
+  must override normal routing per qualification-flow.md escalation
+  triggers — this must not be routed to `credit`.

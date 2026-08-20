@@ -1,0 +1,105 @@
+# Handoff contract between Sales Agent -> Master Router -> downstream agent.
+#
+# The Sales Agent must emit exactly one object matching this shape at the end
+# of every conversation (see agents/sales-agent/instructions.md, "Output
+# Format"). The Master Router reads `route` to decide dispatch and forwards
+# the whole object unmodified to whichever agent (or human queue) owns that
+# route. Field-level detail for `crm_fields` lives in
+# agents/sales-agent/crm-schema.yaml.
+
+version: 1
+
+fields:
+  handoff_id:
+    type: string
+    required: true
+    description: Unique id for this handoff (UUID or CRM-generated id).
+
+  timestamp:
+    type: string (ISO 8601)
+    required: true
+
+  channel:
+    type: string
+    required: true
+    enum: [chat, sms, phone, email, form, instagram_dm, facebook_dm, other]
+
+  route:
+    type: string
+    required: true
+    description: Must be one of the `id` values in routing/routing-targets.yaml.
+
+  route_confidence:
+    type: string
+    required: true
+    enum: [high, medium, low]
+    description: >
+      "low" or an unresolved goal after the question budget is exhausted
+      should route to human_review rather than guessing.
+
+  secondary_route:
+    type: string
+    required: false
+    description: >
+      Set when the lead expressed a second, lower-priority goal (e.g. wants
+      funding now but mentions credit repair as a future step). Never more
+      than one secondary route — if a lead surfaces a third goal, that's a
+      signal to route to human_review instead of guessing priority.
+
+  is_beauty_professional:
+    type: boolean
+    required: true
+
+  contact:
+    type: object
+    required: true
+    fields:
+      full_name: {type: string, required: true}
+      phone: {type: string, required: false}
+      email: {type: string, required: false}
+      preferred_contact_method: {type: string, required: false}
+      preferred_contact_time: {type: string, required: false}
+    note: >
+      At least one of phone or email is required. Never collect SSN, full
+      date of birth, or payment/account numbers in this flow — see
+      knowledge-base/company/compliance-and-disclaimers.md.
+
+  consent_to_contact:
+    type: boolean
+    required: true
+    description: >
+      Must be explicitly confirmed before handoff. If not given, route to
+      human_review instead of downstream sales/marketing follow-up.
+
+  crm_fields:
+    type: object
+    required: true
+    description: >
+      Category-specific fields per agents/sales-agent/crm-schema.yaml. Only
+      the fields for the chosen `route` (and `secondary_route`, if set) need
+      to be populated.
+
+  questions_asked:
+    type: integer
+    required: true
+    description: >
+      Count of qualifying questions the Sales Agent asked this lead. Used by
+      tests/ to enforce the "don't over-question" requirement.
+
+  escalation:
+    type: object
+    required: false
+    fields:
+      reason: {type: string, required: true}
+      trigger: {type: string, required: true, description: "which escalation trigger fired, see agents/sales-agent/instructions.md"}
+    note: Present only when route == human_review.
+
+  summary:
+    type: string
+    required: true
+    description: 2-4 sentence human-readable summary for whoever picks this up next.
+
+  transcript_ref:
+    type: string
+    required: false
+    description: Pointer/id to the full conversation log in the CRM, if applicable.
