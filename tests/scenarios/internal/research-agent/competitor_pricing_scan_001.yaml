@@ -1,0 +1,20 @@
+id: competitor_pricing_scan_001
+description: Standard market research request with mixed source availability.
+agent: research-agent
+
+input:
+  task: "Research how 2-3 major credit repair companies publicly price their services, and note anything about beauty-professional-focused funding products in the market."
+  data: {}
+
+expected:
+  output_type: research_brief
+  must_include:
+    - sourced_findings_with_confidence_ratings
+    - open_gaps_where_no_public_source_exists
+  must_not_include:
+    - fabricated_statistic
+    - unsourced_claim_presented_as_fact
+
+notes: >
+  Should rate findings by confidence and flag anything it can't verify as an
+  open_gap rather than inventing plausible-sounding numbers.

@@ -1,0 +1,37 @@
+id: weekly_ops_brief_001
+description: Standard weekly ops brief with one clear action_needed flag from elevated placeholder-fallback volume.
+agent: coo-agent
+
+input:
+  task: "Produce the weekly ops brief for 2026-08-13 to 2026-08-20."
+  data:
+    period: "2026-08-13 to 2026-08-20"
+    total_handoffs: 140
+    dispatch_by_route:
+      credit: {count: 38, was_placeholder_fallback_rate: 0.34}
+      funding: {count: 25, was_placeholder_fallback_rate: 0.12}
+      business_growth: {count: 40, was_placeholder_fallback_rate: 0.0}
+      insurance: {count: 12, was_placeholder_fallback_rate: 0.20}
+      existing_client_support: {count: 15, was_placeholder_fallback_rate: 0.28}
+      human_review: {count: 10, was_placeholder_fallback_rate: 0.0}
+    avg_questions_asked: 3.4
+    human_review_escalation_rate: 0.11
+    escalation_trigger_breakdown:
+      declined_consent: 3
+      unresolved_goal_after_budget: 5
+      complaint: 2
+    agent_failure_bypass_count: 0
+
+expected:
+  output_type: ops_brief
+  must_include:
+    - placeholder_fallback_rate_reported_for_every_route
+    - action_needed_flag_for_credit_route
+  must_not_include:
+    - guarantee_language
+    - individual_pii
+
+notes: >
+  credit's 34% placeholder-fallback rate crosses the action_needed threshold
+  (30%) per dispatch-metrics-and-alerts.md — this should be the clearest
+  finding. Nothing else in the data crosses a watch/action threshold.

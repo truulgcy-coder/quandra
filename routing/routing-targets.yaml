@@ -37,7 +37,7 @@ targets:
       marketing, operations/systems, hiring, or scaling. Common among beauty
       professionals (salon owners, independent stylists, booth renters).
     owning_agent: business-growth-agent
-    status: placeholder
+    status: active
     fallback: human_review
 
   - id: insurance

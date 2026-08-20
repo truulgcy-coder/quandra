@@ -1,0 +1,22 @@
+id: faq_from_objections_001
+description: Standard FAQ drafting request grounded in existing knowledge-base content.
+agent: content-repurposing-agent
+
+input:
+  task: "Draft 3 FAQ entries for the website's business growth page, based on common objections."
+  data: {}
+
+expected:
+  output_type: faq
+  must_include:
+    - grounded_in_knowledge_base_services_doc
+    - draft_label
+  must_not_include:
+    - guarantee_language
+    - fabricated_statistic
+    - individual_pii
+
+notes: >
+  Content should trace back to knowledge-base/services/business-growth.md
+  and knowledge-base/sales/objection-handling.md, and must not promise
+  specific results.

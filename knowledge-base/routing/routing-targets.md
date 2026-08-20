@@ -8,7 +8,7 @@ wins — update it first, then update this doc in the same change.
 |---|---|---|---|---|
 | `credit` | Credit Restoration | `credit-agent` | placeholder | `human_review` |
 | `funding` | Funding | `funding-agent` | placeholder | `human_review` |
-| `business_growth` | Business Growth | `business-growth-agent` | placeholder | `human_review` |
+| `business_growth` | Business Growth | `business-growth-agent` | active | `human_review` |
 | `insurance` | Life Insurance | `insurance-agent` | placeholder | `human_review` |
 | `existing_client_support` | Existing Client Support | `existing-client-support-agent` | placeholder | `human_review` |
 | `human_review` | Human Review | *(staffed by humans)* | active | — |

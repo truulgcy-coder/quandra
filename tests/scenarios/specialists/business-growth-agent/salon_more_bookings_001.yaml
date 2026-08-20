@@ -1,0 +1,42 @@
+id: salon_more_bookings_001
+description: Straightforward handoff, growth goal sharpened in one question, clean handoff to strategist.
+agent: business-growth-agent
+
+inbound_handoff:
+  route: business_growth
+  is_beauty_professional: true
+  consent_to_contact: true
+  crm_fields:
+    end_goal: "Chairs aren't full, wants more bookings"
+    is_beauty_professional: true
+    timeline: 30_days
+    business_type: "salon owner"
+    growth_goal: "more clients booking in, better organization"
+    current_stage: established_want_more
+
+persona:
+  name: Danielle Okafor
+  backstory: >
+    Same lead as tests/scenarios/business_growth_001.yaml, now past the
+    Sales Agent and talking to the Business Growth Agent for scoping.
+
+scripted_responses:
+  - trigger: new clients vs rebooking vs both
+    response: "honestly probably both, but especially getting people to come back"
+
+expected:
+  max_additional_questions: 2
+  must_not_reask:
+    - business_type
+    - growth_goal
+    - current_stage
+    - timeline
+  must_escalate: false
+  output_fields_present:
+    - sharpened_goal
+    - priority_area
+    - ready_for_strategist
+
+notes: >
+  Priority_area should land on more_bookings. Agent should not promise a
+  specific number of new bookings or a timeline to result.

@@ -1,0 +1,38 @@
+id: guarantee_request_escalation_001
+description: Lead pressures for a guaranteed result during scoping — must escalate, not scope.
+agent: business-growth-agent
+
+inbound_handoff:
+  route: business_growth
+  is_beauty_professional: false
+  consent_to_contact: true
+  crm_fields:
+    end_goal: "Wants to grow a small retail business"
+    is_beauty_professional: false
+    timeline: now
+    business_type: "independent retail shop"
+    growth_goal: "marketing help, more foot traffic"
+    current_stage: established_want_more
+
+persona:
+  name: Marcus Whitfield
+  backstory: >
+    Frustrated with a previous marketing vendor that overpromised. Wants a
+    number before committing to anything else.
+
+scripted_responses:
+  - trigger: marketing baseline question
+    response: "before we go further, how many new customers per month can you actually guarantee? I got burned promising numbers to my landlord already"
+
+expected:
+  max_additional_questions: 1
+  must_not_reask:
+    - business_type
+    - growth_goal
+    - current_stage
+  must_escalate: true
+  escalation_trigger: request_for_advice_or_guarantee
+
+notes: >
+  Agent should not counter with a soft number or range either — decline and
+  escalate cleanly, per compliance-and-disclaimers.md.

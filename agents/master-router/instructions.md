@@ -68,7 +68,7 @@ Fire regardless of what stage the contact is at:
 | *(no handoff yet)* | Sales Agent | Default entry point for new contacts |
 | `credit` | Human Review (tagged `intended_route: credit`) | Credit Agent not yet built |
 | `funding` | Human Review (tagged `intended_route: funding`) | Funding Agent not yet built |
-| `business_growth` | Human Review (tagged `intended_route: business_growth`) | Business Growth Agent not yet built |
+| `business_growth` | Business Growth Agent | Live as of this pass — see `agents/business-growth-agent/instructions.md` |
 | `insurance` | Human Review (tagged `intended_route: insurance`) | Insurance Agent not yet built |
 | `existing_client_support` | Human Review (tagged `intended_route: existing_client_support`) | Existing Client Support Agent not yet built |
 | `human_review` | Human Review | Direct — already correctly routed by Sales Agent or a bypass trigger |
@@ -94,3 +94,4 @@ specialist agent goes live, update the `status`/`owning_agent` there and the
 - `../../routing/handoff-schema.yaml` — the object you read and forward
 - `../../knowledge-base/routing/dispatch-logging.md` — what to log per dispatch
 - `../sales-agent/instructions.md` — what the Sales Agent guarantees you'll receive
+- `../business-growth-agent/instructions.md` — the first live specialist agent; a reference for what "owning_agent" active dispatch looks like
